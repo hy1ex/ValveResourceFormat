@@ -29,6 +29,15 @@ public class ViewportControl : Control
     /// <summary>Gets or sets the model to show, or null for the test model of this checkout.</summary>
     public string? PreviewModelPath { get; set; }
 
+    /// <summary>Replaces the shown model, rebuilding the host so the new geometry is uploaded.</summary>
+    public void LoadModel(string path)
+    {
+        PreviewModelPath = path;
+
+        Shutdown();
+        TryStart();
+    }
+
     /// <inheritdoc/>
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {

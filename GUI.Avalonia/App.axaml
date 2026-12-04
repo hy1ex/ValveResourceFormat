@@ -31,6 +31,9 @@
       <ResourceDictionary.MergedDictionaries>
         <ResourceInclude Source="avares://Source2Viewer.Avalonia/Theme/Icons.axaml" />
       </ResourceDictionary.MergedDictionaries>
+
+      <!-- Tooltip of the menu entries whose feature is only in the WinForms front end -->
+      <x:String x:Key="NotPortedHint">Not available in the Linux front end yet</x:String>
     </ResourceDictionary>
   </Application.Resources>
 </Application>

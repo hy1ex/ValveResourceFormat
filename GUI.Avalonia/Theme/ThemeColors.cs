@@ -94,10 +94,11 @@ static class ThemeManager
 
     public static AppTheme Current { get; private set; } = AppTheme.Light;
 
-    public static void Initialize(int configuredTheme, bool systemPrefersDark)
-    {
-        var theme = (AppTheme)configuredTheme;
+    public static void Initialize(int configuredTheme, bool systemPrefersDark) => Select((AppTheme)configuredTheme, systemPrefersDark);
 
+    /// <summary>Switches to <paramref name="theme"/>, resolving <see cref="AppTheme.System"/> with the desktop preference.</summary>
+    public static void Select(AppTheme theme, bool systemPrefersDark)
+    {
         if (theme == AppTheme.System || !Enum.IsDefined(theme))
         {
             theme = systemPrefersDark ? AppTheme.Dark : AppTheme.Light;

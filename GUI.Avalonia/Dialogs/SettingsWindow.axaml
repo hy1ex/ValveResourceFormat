@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GUI.Avalonia.Dialogs.SettingsWindow"
+        Title="Settings"
+        Icon="/Assets/source2viewer.ico"
+        Width="380"
+        SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource AppBackgroundBrush}"
+        FontFamily="Segoe UI, Selawik, sans-serif"
+        FontSize="13.333">
+
+  <StackPanel Margin="20" Spacing="12">
+    <TextBlock Text="Theme"
+               FontWeight="SemiBold"
+               Foreground="{DynamicResource AppContrastBrush}" />
+
+    <!-- Same choices and saved value as the WinForms settings page -->
+    <ComboBox x:Name="ThemePicker" HorizontalAlignment="Stretch" SelectionChanged="OnThemeChanged">
+      <ComboBoxItem Content="System" />
+      <ComboBoxItem Content="Light" />
+      <ComboBoxItem Content="Dark" />
+    </ComboBox>
+
+    <Button Content="Close"
+            HorizontalAlignment="Right"
+            Margin="0,12,0,0"
+            Click="OnCloseClick" />
+  </StackPanel>
+</Window>

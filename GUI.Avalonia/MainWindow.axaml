@@ -24,29 +24,58 @@
               WindowDecorationProperties.ElementRole="TitleBar" />
 
       <Grid ColumnDefinitions="40,*,195" Height="48">
+        <!-- The WinForms logo opens the system menu, which grows the same three entries -->
         <Image Grid.Column="0"
+               x:Name="MainLogo"
                Source="/Assets/source2viewer.png"
                Width="32"
                Height="32"
+               Cursor="Hand"
                HorizontalAlignment="Center"
-               VerticalAlignment="Center" />
+               VerticalAlignment="Center"
+               ToolTip.Tip="Window menu" />
 
         <Menu Grid.Column="1" VerticalAlignment="Stretch">
           <MenuItem Header="File">
-            <MenuItem Header="Open" InputGesture="Ctrl+O" />
+            <MenuItem Header="Open" InputGesture="Ctrl+O" Click="OnFileOpenClick" />
             <Separator />
-            <MenuItem Header="Install app" />
-            <MenuItem Header="Create VPK" />
-            <MenuItem Header="Create VPK from folder" />
-            <MenuItem Header="Edit VPK" />
+            <MenuItem Header="Install app"
+                      IsEnabled="False"
+                      ToolTip.Tip="{DynamicResource NotPortedHint}"
+                      ToolTip.ShowOnDisabled="True" />
+            <MenuItem Header="Create VPK"
+                      IsEnabled="False"
+                      ToolTip.Tip="{DynamicResource NotPortedHint}"
+                      ToolTip.ShowOnDisabled="True" />
+            <MenuItem Header="Create VPK from folder"
+                      IsEnabled="False"
+                      ToolTip.Tip="{DynamicResource NotPortedHint}"
+                      ToolTip.ShowOnDisabled="True" />
+            <MenuItem Header="Edit VPK"
+                      IsEnabled="False"
+                      ToolTip.Tip="{DynamicResource NotPortedHint}"
+                      ToolTip.ShowOnDisabled="True" />
             <Separator />
-            <MenuItem Header="Open welcome screen" />
-            <MenuItem Header="Validate shaders" />
+            <MenuItem Header="Open welcome screen"
+                      IsEnabled="False"
+                      ToolTip.Tip="{DynamicResource NotPortedHint}"
+                      ToolTip.ShowOnDisabled="True" />
+            <MenuItem Header="Validate shaders"
+                      IsEnabled="False"
+                      ToolTip.Tip="{DynamicResource NotPortedHint}"
+                      ToolTip.ShowOnDisabled="True" />
           </MenuItem>
-          <MenuItem Header="Explorer" />
-          <MenuItem Header="Find" InputGesture="Ctrl+F" />
-          <MenuItem Header="Settings" />
-          <MenuItem Header="About" />
+          <MenuItem Header="Explorer"
+                    IsEnabled="False"
+                    ToolTip.Tip="{DynamicResource NotPortedHint}"
+                    ToolTip.ShowOnDisabled="True" />
+          <MenuItem Header="Find"
+                    InputGesture="Ctrl+F"
+                    IsEnabled="False"
+                    ToolTip.Tip="{DynamicResource NotPortedHint}"
+                    ToolTip.ShowOnDisabled="True" />
+          <MenuItem Header="Settings" Click="OnSettingsClick" />
+          <MenuItem Header="About" Click="OnAboutClick" />
         </Menu>
 
         <controls:ControlsBoxPanel Grid.Column="2" x:Name="ControlsBox" />
