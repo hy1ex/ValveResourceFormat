@@ -256,15 +256,7 @@ internal sealed class OpenGlContext : IDisposable
 
         try
         {
-            display = surfaceless
-                ? Egl.GetPlatformDisplay(Egl.PlatformSurfacelessMesa, IntPtr.Zero, IntPtr.Zero)
-                : Egl.GetPlatformDisplay(Egl.PlatformX11Khr, nativeDisplay, IntPtr.Zero);
-
-            if (display == IntPtr.Zero)
-            {
-                // Drivers without the platform extension only accept a native display handle here
-                display = Egl.GetDisplay(nativeDisplay);
-            }
+            display = GetPlatformDisplay(nativeDisplay, surfaceless);
 
             if (display == IntPtr.Zero)
             {
@@ -290,6 +282,27 @@ internal sealed class OpenGlContext : IDisposable
             failure = exception.Message;
             return IntPtr.Zero;
         }
+    }
+
+    private static IntPtr GetPlatformDisplay(IntPtr nativeDisplay, bool surfaceless)
+    {
+        try
+        {
+            var display = surfaceless
+                ? Egl.GetPlatformDisplay(Egl.PlatformSurfacelessMesa, IntPtr.Zero, IntPtr.Zero)
+                : Egl.GetPlatformDisplay(Egl.PlatformX11Khr, nativeDisplay, IntPtr.Zero);
+
+            if (display != IntPtr.Zero)
+            {
+                return display;
+            }
+        }
+        catch (EntryPointNotFoundException)
+        {
+            // EGL 1.4 libraries do not export the platform extension entry point
+        }
+
+        return Egl.GetDisplay(nativeDisplay);
     }
 
     private static bool TrySelectConfig(IntPtr display, out IntPtr config, bool includeWindowBit, out string? failure)
