@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>User interface independent parts of Source 2 Viewer, shared by every front end</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Renderer\Renderer.csproj" />
+    <ProjectReference Include="..\ValveResourceFormat\ValveResourceFormat.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="ValveResourceFormat.Utils" />
+    <Using Include="ValveResourceFormat.CompiledShader" />
+  </ItemGroup>
+</Project>

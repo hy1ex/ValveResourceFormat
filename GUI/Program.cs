@@ -50,6 +50,11 @@ namespace GUI
 
             LoadVersion();
 
+            AppInfo.ProductVersion = ProductVersion;
+            AppInfo.Channel = BuildChannel;
+            AppInfo.LogError = Log.Error;
+            AppInfo.LogInfo = Log.Info;
+
             if (args.Length > 0 && args[0] == AppInstaller.InstallArgument)
             {
                 try
@@ -91,6 +96,7 @@ namespace GUI
             Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
 
             Automation.Automation.TakeSwitch(ref args);
+            AppInfo.AutomationEnabled = Automation.Automation.IsEnabled;
 
             if (args.Length > 0 && !Automation.Automation.IsEnabled && Ipc.TryForwardToExistingInstance(args))
             {

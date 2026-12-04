@@ -7,7 +7,7 @@ namespace GUI.Utils
     /// <summary>
     /// Manages application settings.
     /// </summary>
-    static class Settings
+    public static class Settings
     {
         private const int SettingsFileCurrentVersion = 18;
         private const int RecentFilesLimit = 20;
@@ -57,6 +57,7 @@ namespace GUI.Utils
         /// <summary>
         /// Represents the full set of persisted application configuration values.
         /// </summary>
+#pragma warning disable CA2227 // Collection properties should be read only, this is a serialization contract
         public class AppConfig
         {
             /// <summary>Gets or sets the list of game content search paths.</summary>
@@ -118,6 +119,7 @@ namespace GUI.Utils
             /// <summary>Gets or sets the application update check state.</summary>
             public AppUpdateState Update { get; set; } = new();
         }
+#pragma warning restore CA2227 // Collection properties should be read only
 
         /// <summary>Gets whether this is the first time the application has been launched (no prior settings were found).</summary>
         public static bool IsFirstStartup { get; private set; }
@@ -144,7 +146,7 @@ namespace GUI.Utils
 
             Directory.CreateDirectory(SettingsFolder);
 
-            SaveDisabled = Automation.Automation.IsEnabled;
+            SaveDisabled = AppInfo.AutomationEnabled;
 
             byte[]? settingsData = null;
 
@@ -164,7 +166,7 @@ namespace GUI.Utils
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
                 // The file may only be locked by another process, so it must not be overwritten with defaults
-                Log.Error(nameof(Settings), $"Failed to read '{SettingsFilePath}', settings will not be saved.{Environment.NewLine}{e}");
+                AppInfo.LogError(nameof(Settings), $"Failed to read '{SettingsFilePath}', settings will not be saved.{Environment.NewLine}{e}");
                 SaveDisabled = true;
             }
 
@@ -178,7 +180,7 @@ namespace GUI.Utils
             }
             catch (Exception e)
             {
-                Log.Error(nameof(Settings), $"Failed to parse '{SettingsFilePath}', is it corrupted?{Environment.NewLine}{e}");
+                AppInfo.LogError(nameof(Settings), $"Failed to parse '{SettingsFilePath}', is it corrupted?{Environment.NewLine}{e}");
                 IsFirstStartup = true;
 
                 if (!SaveDisabled)
@@ -188,7 +190,7 @@ namespace GUI.Utils
                         var corruptedPath = Path.ChangeExtension(SettingsFilePath, $".corrupted-{DateTimeOffset.Now.ToUnixTimeSeconds()}.txt");
                         File.Move(SettingsFilePath, corruptedPath);
 
-                        Log.Error(nameof(Settings), $"Corrupted '{Path.GetFileName(SettingsFilePath)}' has been renamed to '{Path.GetFileName(corruptedPath)}'.");
+                        AppInfo.LogError(nameof(Settings), $"Corrupted '{Path.GetFileName(SettingsFilePath)}' has been renamed to '{Path.GetFileName(corruptedPath)}'.");
 
                         Save();
                     }
@@ -212,13 +214,13 @@ namespace GUI.Utils
             }
 
             // If the version changed, force an update check (if enabled)
-            if (Config.Update.Version != Program.ProductVersion)
+            if (Config.Update.Version != AppInfo.ProductVersion)
             {
-                Config.Update.Version = Program.ProductVersion;
+                Config.Update.Version = AppInfo.ProductVersion;
                 Config.Update.NextCheck = string.Empty;
 
                 // Installing a build, whether through the updater or by hand, is choosing its channel
-                Config.Update.Channel = Program.BuildChannel;
+                Config.Update.Channel = AppInfo.Channel;
             }
 
             Config._VERSION_DO_NOT_MODIFY = SettingsFileCurrentVersion;
@@ -235,7 +237,7 @@ namespace GUI.Utils
                 return;
             }
 
-            Log.Info(nameof(Settings), $"Settings version changed: {fileVersion} -> {SettingsFileCurrentVersion}");
+            AppInfo.LogInfo(nameof(Settings), $"Settings version changed: {fileVersion} -> {SettingsFileCurrentVersion}");
 
             // version 16: field of view changed from vertical to horizontal at 4:3
             if (fileVersion < 16)
