@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:GUI.Avalonia.Controls"
+        x:Class="GUI.Avalonia.MainWindow"
+        Title="Source 2 Viewer"
+        Icon="/Assets/source2viewer.ico"
+        Width="1280"
+        Height="720"
+        MinWidth="347"
+        MinHeight="380"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="None"
+        ExtendClientAreaToDecorationsHint="True"
+        Background="{DynamicResource AppBackgroundBrush}"
+        FontFamily="Segoe UI, Selawik, sans-serif"
+        FontSize="13.333">
+
+  <!-- Same rows as the WinForms form: 52 title bar, content, 30 status -->
+  <Grid RowDefinitions="52,*,30">
+
+    <Panel Grid.Row="0" x:Name="TitleStrip" Margin="0,0,0,4">
+      <!-- Marks the whole strip draggable; the buttons above take their own clicks -->
+      <Border Background="{DynamicResource AppBackgroundBrush}"
+              WindowDecorationProperties.ElementRole="TitleBar" />
+
+      <Grid ColumnDefinitions="40,*,195" Height="48">
+        <Image Grid.Column="0"
+               Source="/Assets/source2viewer.png"
+               Width="32"
+               Height="32"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center" />
+
+        <Menu Grid.Column="1" VerticalAlignment="Stretch">
+          <MenuItem Header="File">
+            <MenuItem Header="Open" InputGesture="Ctrl+O" />
+            <Separator />
+            <MenuItem Header="Install app" />
+            <MenuItem Header="Create VPK" />
+            <MenuItem Header="Create VPK from folder" />
+            <MenuItem Header="Edit VPK" />
+            <Separator />
+            <MenuItem Header="Open welcome screen" />
+            <MenuItem Header="Validate shaders" />
+          </MenuItem>
+          <MenuItem Header="Explorer" />
+          <MenuItem Header="Find" InputGesture="Ctrl+F" />
+          <MenuItem Header="Settings" />
+          <MenuItem Header="About" />
+        </Menu>
+
+        <controls:ControlsBoxPanel Grid.Column="2" x:Name="ControlsBox" />
+      </Grid>
+    </Panel>
+
+    <Panel Grid.Row="1">
+      <Border Background="{DynamicResource AppBackgroundBrush}" />
+      <controls:ViewportControl x:Name="Viewport" />
+    </Panel>
+
+    <Border Grid.Row="2" Background="{DynamicResource AppBackgroundBrush}"
+            BorderBrush="{DynamicResource AppBorderBrush}"
+            BorderThickness="0,1,0,0" />
+  </Grid>
+</Window>

@@ -244,6 +244,20 @@ jobs:
     - name: Build
       run: dotnet build --configuration Release ValveResourceFormat.slnx
 
+  gui-linux:
+    name: Build Avalonia GUI
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    - uses: ./.github/actions/setup-dotnet-cache
+
+    - name: Build GUI.Core
+      run: dotnet build --configuration Release GUI.Core/GUI.Core.csproj
+
+    - name: Build GUI.Avalonia
+      run: dotnet build --configuration Release GUI.Avalonia/GUI.Avalonia.csproj
+
   release:
     name: Create release
     if: github.repository == 'ValveResourceFormat/ValveResourceFormat' && startsWith(github.ref, 'refs/tags/')

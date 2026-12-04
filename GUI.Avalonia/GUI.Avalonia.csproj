@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(TargetFramework)</TargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <AssemblyName>Source2Viewer.Avalonia</AssemblyName>
+    <RootNamespace>GUI.Avalonia</RootNamespace>
+    <Description>Source 2 resource viewer, cross-platform front end</Description>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- The EGL and Xlib interop is source generated, which emits unsafe marshalling -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);NU1901;NU1902;NU1903</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <!-- Native Wayland, X11 stays the fallback -->
+    <PackageReference Include="Avalonia.Wayland" Version="12.2.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GUI.Core\GUI.Core.csproj" />
+    <ProjectReference Include="..\Renderer\Renderer.csproj" />
+    <ProjectReference Include="..\ValveResourceFormat\ValveResourceFormat.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="..\Misc\Icons\source2viewer.png" Link="Assets\source2viewer.png" />
+    <AvaloniaResource Include="..\Misc\Icons\source2viewer.ico" Link="Assets\source2viewer.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="ValveResourceFormat.Utils" />
+    <Using Include="ValveResourceFormat.CompiledShader" />
+  </ItemGroup>
+</Project>
