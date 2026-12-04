@@ -36,63 +36,63 @@ internal static partial class Egl
     public const int PlatformX11Khr = 0x31D5;
     public const int PlatformSurfacelessMesa = 0x31DD;
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglGetDisplay")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial IntPtr GetDisplay(IntPtr nativeDisplay);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglGetPlatformDisplay")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial IntPtr GetPlatformDisplay(int platform, IntPtr nativeDisplay, IntPtr attributeList);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglInitialize")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial int Initialize(IntPtr display, out int major, out int minor);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglBindAPI")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial void BindApi(int api);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglChooseConfig")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial int ChooseConfig(IntPtr display, ReadOnlySpan<int> attributeList, out IntPtr config, int configSize, out int configCount);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglCreateContext")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial IntPtr CreateContext(IntPtr display, IntPtr config, IntPtr shareContext, ReadOnlySpan<int> attributeList);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglCreatePbufferSurface")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial IntPtr CreatePbufferSurface(IntPtr display, IntPtr config, ReadOnlySpan<int> attributeList);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglCreateWindowSurface")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial IntPtr CreateWindowSurface(IntPtr display, IntPtr config, IntPtr nativeWindow, ReadOnlySpan<int> attributeList);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglMakeCurrent")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial int MakeCurrent(IntPtr display, IntPtr drawSurface, IntPtr readSurface, IntPtr context);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglSwapBuffers")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial void SwapBuffers(IntPtr display, IntPtr surface);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglDestroySurface")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial void DestroySurface(IntPtr display, IntPtr surface);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglDestroyContext")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial void DestroyContext(IntPtr display, IntPtr context);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglTerminate")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial void Terminate(IntPtr display);
 
-    [LibraryImport("libEGL.so.1")]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglGetError")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial int GetError();
 
-    [LibraryImport("libEGL.so.1", StringMarshalling = StringMarshalling.Utf8)]
+    [LibraryImport("libEGL.so.1", EntryPoint = "eglGetProcAddress", StringMarshalling = StringMarshalling.Utf8)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     public static partial IntPtr GetProcAddress(string procedureName);
 }
