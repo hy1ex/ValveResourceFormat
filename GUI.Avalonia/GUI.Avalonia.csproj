@@ -22,6 +22,13 @@
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
     <!-- Native Wayland, X11 stays the fallback -->
     <PackageReference Include="Avalonia.Wayland" Version="12.2.1" />
+    <!--
+      Avalonia.Skia asks for SkiaSharp.NativeAssets.Linux 3.119.4, whose libSkiaSharp would
+      pair with the older binding, but ValveResourceFormat brings SkiaSharp 4.156.1, so the
+      published app loaded a native lib the managed one rejects. Pinning the native package to
+      the same version keeps the two together.
+    -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.156.1" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\GUI.Core\GUI.Core.csproj" />
