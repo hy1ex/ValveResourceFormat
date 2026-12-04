@@ -244,19 +244,36 @@ jobs:
     - name: Build
       run: dotnet build --configuration Release ValveResourceFormat.slnx
 
-  gui-linux:
-    name: Build Avalonia GUI
+  source2viewer-linux:
+    name: Source2Viewer (linux-x64)
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
 
     steps:
     - uses: actions/checkout@v7
     - uses: ./.github/actions/setup-dotnet-cache
 
-    - name: Build GUI.Core
-      run: dotnet build --configuration Release GUI.Core/GUI.Core.csproj
+    - name: Publish
+      run: dotnet publish --configuration Release --self-contained --runtime linux-x64 ${{ env.SKIP_ANALYSIS }} ${{ env.PUBLISH_ARGS }} GUI.Avalonia/GUI.Avalonia.csproj
 
-    - name: Build GUI.Avalonia
-      run: dotnet build --configuration Release GUI.Avalonia/GUI.Avalonia.csproj
+    - name: Attest build provenance
+      if: github.ref == 'refs/heads/master' || github.ref_type == 'tag'
+      uses: actions/attest-build-provenance@v4
+      with:
+        subject-path: GUI.Avalonia/bin/Release/linux-x64/publish/Source2Viewer.Avalonia
+
+    - name: Upload
+      id: upload
+      uses: actions/upload-artifact@v7
+      with:
+        # Uploaded as a bare file so that the artifact can be served as a direct download,
+        # the artifact is named after the file
+        archive: false
+        path: 'GUI.Avalonia/bin/Release/linux-x64/publish/Source2Viewer.Avalonia'
 
   release:
     name: Create release
